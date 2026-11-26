@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Obsidian</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: #05070d;
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 60px 20px;
+    }
+
+    table {
+      width: 100%;
+      max-width: 520px;
+      border-collapse: collapse;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    th {
+      text-align: left;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.5);
+      padding: 14px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    td {
+      padding: 15px 20px;
+      font-size: 15px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    tr.is-latest { background: rgba(168, 199, 250, 0.06); }
+
+    a {
+      color: #a8c7fa;
+      text-decoration: none;
+      font-weight: 600;
+      font-family: ui-monospace, Menlo, Consolas, monospace;
+      margin-right: 8px;
+    }
+
+    a:hover { text-decoration: underline; }
+
+    .latest {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #635bff, #00e5ff);
+      color: #fff;
+      vertical-align: middle;
+    }
+
+    .date { color: rgba(255, 255, 255, 0.55); }
+  </style>
+</head>
+<body>
+  <table>
+    <thead>
+      <tr>
+        <th>Ver.</th>
+        <th>Date.</th>
+      </tr>
+    </thead>
+    <tbody id="tbody"></tbody>
+  </table>
+
+  <script>
+    fetch("./versions.json", { cache: "no-store" })
+      .then(r => r.json())
+      .then(list => {
+        const tbody = document.getElementById("tbody");
+        for (const item of list) {
+          const tr = document.createElement("tr");
+          if (item.latest) tr.className = "is-latest";
+
+          const tdVer = document.createElement("td");
+          const a = document.createElement("a");
+          a.href = item.url;
+          a.setAttribute("download", "");
+          a.textContent = item.ver;
+          tdVer.appendChild(a);
+
+          if (item.latest) {
+            const b = document.createElement("span");
+            b.className = "latest";
+            b.textContent = "latest";
+            tdVer.appendChild(b);
+          }
+
+          const tdDate = document.createElement("td");
+          tdDate.className = "date";
+          tdDate.textContent = item.date || "—";
+
+          tr.append(tdVer, tdDate);
+          tbody.appendChild(tr);
+        }
+      });
+  </script>
+</body>
+</html>

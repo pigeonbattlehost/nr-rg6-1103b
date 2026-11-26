@@ -1,0 +1,14 @@
+[
+  {
+    "ver": "2.14.50",
+    "date": "2026-11-26",
+    "url": "bin/obsidian-2.14.50",
+    "latest": true
+  },
+  {
+    "ver": "2.14.48",
+    "date": "2026-11-25",
+    "url": "bin/obsidian-2.14.48",
+    "latest": false
+  }
+]
